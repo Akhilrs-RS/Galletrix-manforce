@@ -510,7 +510,7 @@ export default function ExpenseCredits({ role }) {
                   <th className="px-6 py-4">Description</th>
                   <th className="px-6 py-4">Type</th>
                   <th className="px-6 py-4">Category</th>
-                  <th className="px-6 py-4 text-right">Amount(AED)</th>
+                  <th className="px-6 py-4 text-right">Amount (AED)</th>
                   <th className="px-6 py-4 text-center">Status</th>
                   <th className="px-8 py-4 text-center">Action</th>
                 </tr>

@@ -794,7 +794,7 @@ export default function Invoices({ role }) {
                 {/* Total amount summary line inside Step 2 */}
                 <div className="flex justify-end items-center gap-4 mt-6 pt-4 border-t border-slate-100">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                    Total Amount (AED0
+                    Total Amount (AED)
                   </span>
                   <span className="text-lg font-black text-slate-800 pr-4">
                     {subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

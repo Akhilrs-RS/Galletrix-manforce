@@ -12,7 +12,7 @@ import {
   Phone,
   User,
   Calendar,
-  DollarSign,
+  Banknote,
   MapPin,
   Activity,
   CheckCircle2,
@@ -294,7 +294,7 @@ export default function Clients({ role }) {
 
                     <div className="bg-slate-50/50 p-4 rounded-2xl border border-slate-100/50 space-y-2">
                       <div className="flex items-center gap-2 text-slate-400">
-                        <DollarSign size={14} className="text-brand-gold" />
+                        <Banknote size={14} className="text-brand-gold" />
                         <span className="text-[9px] font-bold uppercase tracking-wider">Rate per Worker</span>
                       </div>
                       <p className="text-xs font-bold text-slate-700">AED {parseFloat(selectedClient.rate || 0).toLocaleString()}</p>
@@ -446,7 +446,7 @@ export default function Clients({ role }) {
 
                             <div className="flex justify-between items-center text-[9px] text-slate-400 border-t border-slate-50 pt-2 font-medium">
                               <span>Assigned: <strong className="text-slate-600">{wo.assigned_name}</strong></span>
-                              <span className="text-slate-700 font-black">Budget: ₹{parseFloat(wo.est_budget || 0).toLocaleString()}</span>
+                              <span className="text-slate-700 font-black">Budget: AED {parseFloat(wo.est_budget || 0).toLocaleString()}</span>
                             </div>
                           </div>
                         ))}

@@ -5,7 +5,7 @@ import {
   Plus,
   Search,
   Calendar,
-  DollarSign,
+  Banknote,
   MapPin,
   User,
   Briefcase,
@@ -386,14 +386,14 @@ export default function WorkOrders({ role }) {
 
             <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4 text-left">
               <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-500">
-                <DollarSign size={20} />
+                <Banknote size={20} />
               </div>
               <div>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Est Budget
                 </p>
                 <p className="text-xl font-black text-slate-700 mt-0.5">
-                  ₹{totalBudget.toLocaleString()}
+                  AED {totalBudget.toLocaleString()}
                 </p>
               </div>
             </div>
@@ -496,7 +496,7 @@ export default function WorkOrders({ role }) {
                       Budget Allocation
                     </span>
                     <span className="text-sm font-black text-brand-navy">
-                      ₹{parseFloat(order.est_budget || 0).toLocaleString()}
+                      AED {parseFloat(order.est_budget || 0).toLocaleString()}
                     </span>
                   </div>
                 </div>
@@ -904,7 +904,7 @@ export default function WorkOrders({ role }) {
             </div>
             <div className="space-y-1.5">
               <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">
-                Est Budget (₹)
+                Est Budget (AED)
               </label>
               <input
                 required

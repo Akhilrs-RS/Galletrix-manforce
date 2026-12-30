@@ -73,10 +73,13 @@ export default function Workers({ role }) {
   });
 
   const filteredWorkers = useMemo(() => {
+    const query = searchQuery.toLowerCase();
     return workers.filter((w) => {
       const matchesSearch =
-        w.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        w.id.toLowerCase().includes(searchQuery.toLowerCase());
+        (w.name || "").toLowerCase().includes(query) ||
+        String(w.id ?? "").toLowerCase().includes(query) ||
+        (w.worker_id || "").toLowerCase().includes(query) ||
+        (w.category || "").toLowerCase().includes(query);
       const matchesStatus =
         statusFilter === "All Status" || w.status === statusFilter;
       const matchesType =
@@ -357,8 +360,9 @@ export default function Workers({ role }) {
               <div className="p-8 space-y-6">
                 <div className="bg-brand-navy rounded-2xl p-6 text-center text-white relative overflow-hidden">
                   <div className="w-16 h-16 rounded-full bg-brand-gold mx-auto flex items-center justify-center text-xl font-bold mb-3 shadow-lg">
-                    {selectedWorker.name
+                    {(selectedWorker.name || "")
                       .split(" ")
+                      .filter(Boolean)
                       .map((n) => n[0])
                       .join("")}
                   </div>
@@ -470,8 +474,9 @@ function WorkerTableSection({ title, workers, icon: Icon, desc, onView }) {
             <tr key={i} className="hover:bg-slate-50/30 transition-colors">
               <td className="px-6 py-4 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-brand-navy flex items-center justify-center text-white font-bold text-[10px] uppercase">
-                  {w.name
+                  {(w.name || "")
                     .split(" ")
+                    .filter(Boolean)
                     .map((n) => n[0])
                     .join("")}
                 </div>

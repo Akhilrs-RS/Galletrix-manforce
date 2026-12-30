@@ -5,8 +5,8 @@ import api from "../../utils/api";
 
 export default function Reports({ role = "admin" }) {
   // --- 1. STATE MANAGEMENT ---
-  const [inflow, setInflow] = useState("₹0.00L");
-  const [outflow, setOutflow] = useState("₹0.00L");
+  const [inflow, setInflow] = useState("AED 0.0K");
+  const [outflow, setOutflow] = useState("AED 0.0K");
   const [leadsCount, setLeadsCount] = useState(0);
   const [activeProjects, setActiveProjects] = useState(0);
   const [selectedDataset, setSelectedDataset] = useState("Invoice History");
@@ -52,11 +52,11 @@ export default function Reports({ role = "admin" }) {
           });
         }
         if (totalVal > 0) {
-          setInflow(`₹${(totalVal / 100000).toFixed(2)}L`);
-          setOutflow(`₹${((totalVal * 0.35) / 100000).toFixed(2)}L`);
+          setInflow(`AED ${(totalVal / 1000).toFixed(1)}K`);
+          setOutflow(`AED ${((totalVal * 0.35) / 1000).toFixed(1)}K`);
         } else {
-          setInflow("₹5.42L");
-          setOutflow("₹1.85L");
+          setInflow("AED 542.0K");
+          setOutflow("AED 185.0K");
         }
       } catch (err) {
         console.error("Failed to load live reports stats:", err);

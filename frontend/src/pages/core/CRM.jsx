@@ -179,7 +179,7 @@ export default function CRM({ role = "admin" }) {
           id: d.id.toString(),
           client: d.client || "Enterprise Ltd",
           address: d.address || "",
-          value: typeof d.value === "string" && d.value.includes("₹") ? d.value : `₹${parseInt(d.value || 0).toLocaleString()}`
+          value: typeof d.value === "string" && d.value.includes("AED") ? d.value : `AED ${parseInt(d.value || 0).toLocaleString()}`
         })));
       } else {
         setDeals([]);
@@ -601,7 +601,7 @@ export default function CRM({ role = "admin" }) {
                       const val = parseInt(curr.value.replace(/[^0-9]/g, "")) || 0;
                       return acc + val;
                     }, 0);
-                    return `₹${total.toLocaleString()}`;
+                    return `AED ${total.toLocaleString()}`;
                   })()}
                   desc="Combined value of all pipeline deals"
                   trend="+12.5% vs last month"
@@ -652,7 +652,7 @@ export default function CRM({ role = "admin" }) {
                           <div className="flex justify-between text-xs font-bold">
                             <span className="text-slate-500 uppercase tracking-wider">{stage}</span>
                             <span className="text-slate-700">
-                              {stageDeals.length} {stageDeals.length === 1 ? "deal" : "deals"} (₹{totalStageVal.toLocaleString()})
+                              {stageDeals.length} {stageDeals.length === 1 ? "deal" : "deals"} (AED {totalStageVal.toLocaleString()})
                             </span>
                           </div>
                           <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
@@ -886,7 +886,7 @@ export default function CRM({ role = "admin" }) {
                   type="text"
                   value={newDeal.value}
                   onChange={(e) => setNewDeal({ ...newDeal, value: e.target.value })}
-                  placeholder="₹ Amount"
+                  placeholder="AED Amount"
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-gold text-sm"
                 />
               </div>
