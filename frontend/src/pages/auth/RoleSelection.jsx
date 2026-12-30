@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 
 import api from "../../utils/api";
-import logImg from "../../assets/log.png";
 
 export default function RoleSelection() {
   const navigate = useNavigate();
@@ -104,8 +103,10 @@ export default function RoleSelection() {
 
   return (
     <div className="min-h-screen bg-brand-navy flex items-center justify-center p-4 font-sans text-left">
-      <div className="bg-[#FAF9F6] p-10 rounded-[2rem] shadow-2xl w-full max-w-md text-center transition-all duration-500 flex flex-col items-center justify-center">
-        <img src={logImg} alt="Brand Logo" className="h-14 w-auto object-contain mb-4" />
+      <div className="bg-[#FAF9F6] p-10 rounded-[2rem] shadow-2xl w-full max-w-md text-center transition-all duration-500">
+        <div className="inline-block bg-brand-gold p-4 rounded-xl text-white font-bold text-2xl mb-4 shadow-md">
+          M
+        </div>
         <h2 className="text-2xl font-bold text-brand-navy leading-tight">
           ManForce ERP
         </h2>
